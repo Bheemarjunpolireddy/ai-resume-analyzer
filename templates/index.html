@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>AI Resume Keyword Analyzer</h1>
+        <p>Paste your resume text and select a target role. Get an instant match score against key industry skills.</p>
+
+        <form method="POST">
+            <label for="job_role">Target Role:</label>
+            <select name="job_role" id="job_role">
+                <option value="software engineer">Software Engineer</option>
+                <option value="full stack developer">Full Stack Developer</option>
+                <option value="data analyst">Data Analyst</option>
+            </select>
+
+            <label for="resume_text">Paste Resume Text:</label>
+            <textarea name="resume_text" id="resume_text" rows="10" placeholder="Paste your resume content here..."></textarea>
+
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <h2>Results for {{ result.role|title }}</h2>
+            <div class="score">Match Score: {{ result.score }}%</div>
+
+            <h3>✅ Matched Keywords</h3>
+            <p>{{ result.matched | join(', ') if result.matched else 'None found' }}</p>
+
+            <h3>❌ Missing Keywords</h3>
+            <p>{{ result.missing | join(', ') if result.missing else 'None — great coverage!' }}</p>
+        </div>
+        {% endif %}
+
+        <a href="{{ url_for('history') }}">View Past Analyses →</a>
+    </div>
+</body>
+</html>

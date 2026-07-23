@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Past Analyses</h1>
+        <table>
+            <tr>
+                <th>Role</th>
+                <th>Score</th>
+                <th>Date</th>
+            </tr>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row[0]|title }}</td>
+                <td>{{ row[1] }}%</td>
+                <td>{{ row[2] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <a href="{{ url_for('index') }}">← Back to Analyzer</a>
+    </div>
+</body>
+</html>
